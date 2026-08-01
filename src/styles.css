@@ -1,0 +1,470 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background:           #1A0909;
+  --foreground:           #F3E8D6;
+  --card:                 #2D0F10;
+  --card-foreground:      #F3E8D6;
+  --popover:              #2D0F10;
+  --popover-foreground:   #F3E8D6;
+  --primary:              #C9A24A;
+  --primary-foreground:   #1A0909;
+  --secondary:            #3D1515;
+  --secondary-foreground: #F3E8D6;
+  --muted:                #2D1010;
+  --muted-foreground:     #C7B9AE;
+  --accent:               #D8B56A;
+  --accent-foreground:    #1A0909;
+  --destructive:          #c0392b;
+  --destructive-foreground: #F3E8D6;
+  --border:               rgba(201, 162, 74, 0.25);
+  --input:                #3D1515;
+  --ring:                 #C9A24A;
+  --chart-1:              #C9A24A;
+  --chart-2:              #D8B56A;
+  --chart-3:              #A07830;
+  --chart-4:              #E8C87A;
+  --chart-5:              #B89050;
+  --sidebar:              #150808;
+  --sidebar-foreground:   #F3E8D6;
+  --sidebar-primary:      #C9A24A;
+  --sidebar-primary-foreground: #1A0909;
+  --sidebar-accent:       #2D0F10;
+  --sidebar-accent-foreground: #F3E8D6;
+  --sidebar-border:       rgba(201, 162, 74, 0.2);
+  --sidebar-ring:         #C9A24A;
+  --navy:                 #1A0909;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body:    "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card:        0 2px 20px -4px rgba(0,0,0,0.5), 0 1px 6px rgba(0,0,0,0.35);
+  --shadow-card-hover:  0 20px 50px -8px rgba(201,162,74,0.3), 0 6px 20px rgba(0,0,0,0.4);
+  --shadow-gold:        0 0 40px rgba(201,162,74,0.35);
+  --shadow-gold-sm:     0 0 18px rgba(201,162,74,0.2);
+
+  --gradient-gold:      linear-gradient(135deg, #C9A24A 0%, #E8C87A 50%, #C9A24A 100%);
+  --gradient-gold-soft: linear-gradient(135deg, #C9A24A 0%, #D8B56A 100%);
+  --gradient-dark:      linear-gradient(135deg, #1A0909 0%, #2D0F10 100%);
+  --gradient-hero:      linear-gradient(120deg, rgba(26,9,9,0.97) 0%, rgba(45,15,16,0.92) 50%, rgba(201,162,74,0.18) 100%);
+  --gradient-royal:     linear-gradient(135deg, #1A0909 0%, #3D1515 40%, #2D0F10 100%);
+}
+
+/* ── Reset & Base ───────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    /* Better tap targets on mobile */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #F3E8D6;
+  }
+
+  /* Minimum touch target size for accessibility */
+  button, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Exceptions for inline/icon buttons that don't need full height */
+  .touch-target-override {
+    min-height: unset;
+    min-width: unset;
+  }
+
+  /* Premium gold scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #1A0909; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #C9A24A 0%, #8A6020 100%);
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(201, 162, 74, 0.3);
+    color: #F3E8D6;
+  }
+}
+
+/* ── Utility classes ────────────────────────────────────── */
+
+@utility gold-text {
+  background-image: linear-gradient(135deg, #C9A24A, #E8C87A, #C9A24A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+@utility card-hover {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+@utility section-royal {
+  background: linear-gradient(135deg, #2D0F10 0%, #1A0909 100%);
+}
+
+@utility tracking-royal {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility gold-glow {
+  box-shadow: var(--shadow-gold);
+}
+
+@utility gold-border {
+  border: 1px solid rgba(201, 162, 74, 0.4);
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up  { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in     { animation: fadeIn 0.4s ease both; }
+.animate-scale-in    { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-right { animation: slideInRight 0.35s cubic-bezier(0.32,0,0.67,0) both; }
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-slide-up    { animation: slideUp 0.4s ease both; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ── Product card hover ────────────────────────────────── */
+.product-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(201, 162, 74, 0.18);
+}
+/* Disable lift on mobile — hover doesn't work on touch */
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(201, 162, 74, 0.45);
+  }
+  .product-card:hover .product-image {
+    transform: scale(1.06);
+  }
+}
+.product-image {
+  transition: transform 0.5s ease;
+}
+
+/* ── Glass effect ─────────────────────────────────────── */
+.glass {
+  background: rgba(26, 9, 9, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 162, 74, 0.2);
+}
+
+.glass-dark {
+  background: rgba(26, 9, 9, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 162, 74, 0.15);
+}
+
+.glass-gold {
+  background: rgba(201, 162, 74, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 162, 74, 0.3);
+}
+
+/* ── Navigation ───────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  transition: color 0.25s ease;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(199, 185, 174, 0.85);
+  /* Good touch target */
+  display: inline-flex;
+  align-items: center;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1.5px;
+  background: var(--gradient-gold);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { width: 80%; }
+.nav-link:hover { color: #C9A24A; }
+
+/* ── Gold button ────────────────────────────────────── */
+.btn-gold {
+  background: linear-gradient(135deg, #C9A24A 0%, #E0C070 50%, #C9A24A 100%);
+  background-size: 200% auto;
+  color: #1A0909;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-position 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(201,162,74,0.4);
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.02em;
+  /* Minimum touch target */
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (hover: hover) {
+  .btn-gold:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201,162,74,0.55);
+  }
+}
+.btn-gold:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 10px rgba(201,162,74,0.3);
+}
+
+/* btn-orange alias */
+.btn-orange {
+  background: linear-gradient(135deg, #C9A24A 0%, #E0C070 50%, #C9A24A 100%);
+  background-size: 200% auto;
+  color: #1A0909;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-position 0.4s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(201,162,74,0.4);
+  font-family: "Poppins", sans-serif;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-orange:active { transform: scale(0.97); }
+
+/* ── Category card ────────────────────────────────────── */
+.category-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@media (hover: hover) {
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -8px rgba(201,162,74,0.2);
+  }
+}
+
+/* ── Royal card ────────────────────────────────────────── */
+.royal-card {
+  background: #2D0F10;
+  border: 1px solid rgba(201, 162, 74, 0.2);
+  border-radius: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+}
+@media (hover: hover) {
+  .royal-card:hover {
+    border-color: rgba(201, 162, 74, 0.5);
+    box-shadow: 0 12px 40px rgba(201,162,74,0.2), 0 2px 8px rgba(0,0,0,0.4);
+  }
+}
+
+/* ── Image gold overlay ──────────────────────────────── */
+.image-gold-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,162,74,0.08) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ── Misc utilities ───────────────────────────────────── */
+.section-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C9A24A;
+}
+
+.gold-line {
+  height: 3px;
+  width: 48px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #C9A24A, #E8C87A);
+}
+
+/* ── Reveal on scroll ─────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Mobile-specific improvements ────────────────────── */
+@media (max-width: 640px) {
+  /* Larger text on very small screens */
+  .section-label { font-size: 0.65rem; }
+
+  /* Full-width buttons on mobile */
+  .mobile-full { width: 100% !important; }
+
+  /* Reduce section padding on mobile */
+  .section-py { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+
+  /* Hero text size */
+  .hero-h1 { font-size: 2.5rem !important; line-height: 1.15 !important; }
+
+  /* Prevent text overflow */
+  p, h1, h2, h3, h4 { word-break: break-word; overflow-wrap: break-word; }
+}
+
+/* ── Safe area for iPhone notch/home indicator ─────── */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ── Sticky WhatsApp CTA (mobile order button) ────── */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 80;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.whatsapp-fab:active {
+  transform: scale(0.94);
+}
